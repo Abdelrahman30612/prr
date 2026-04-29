@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Machine Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='home.html'">GLOBAL LEARNING</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About</a></li>
+            <li id="authLink"><a href="sign-in.html">Login</a></li>
+        </ul>
+        <div id="profileIcon" class="profile-btn" onclick="toggleProfileMenu()" style="display: none;">
+            <span id="profileInitial">A</span>
+        </div>
+        <div id="profileDropdown" class="profile-dropdown" style="display: none;">
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="course-details-container">
+        <main class="main-content">
+            <div class="course-header">
+                <h1>Machine Learning</h1>
+                <p class="instructor">By/Dr: <strong>Noah Lee</strong></p>
+                <div style="display: flex; gap: 10px; margin: 15px 0;">
+                    <span class="price-box" style="padding: 8px 16px; font-size: 0.9rem;">⏱️ 8 weeks</span>
+                    <span class="price-box" style="padding: 8px 16px; font-size: 0.9rem;">📚 30 lessons</span>
+                    <span class="price-box" style="padding: 8px 16px; font-size: 0.9rem;">⭐ 4.9 Rate</span>
+                </div>
+                <button class="btn" onclick="window.location.href='sign-in.html'" style="margin-top: 15px;">Enroll Now</button>
+            </div>
+
+            <div class="content-card" style="background: var(--primary-light); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h2 style="margin-bottom: 10px;">Course Overview</h2>
+                <p>Machine Learning is a subset of Artificial Intelligence that focuses on building algorithms capable of learning patterns from data and making predictions or decisions without being explicitly programmed for each task.</p>
+            </div>
+
+            <div class="content-card" style="background: var(--primary-light); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <h2 style="margin-bottom: 10px;">What You Will Learn</h2>
+                <ul class="check-list">
+                    <li>How Machine learning works</li>
+                    <li>What are some simple applications of Machine learning</li>
+                    <li>What are the ethics of Machine learning</li>
+                    <li>How big is the future of Machine learning</li>
+                </ul>
+            </div>
+
+            <h2 style="margin: 20px 0 15px;">Course Content</h2>
+
+            <div class="content-topic">
+                <h4>1. Introduction</h4>
+                <ul>
+                    <li>Introduction to Machine Learning</li>
+                    <li>ML & AI</li>
+                </ul>
+            </div>
+
+            <div class="content-topic">
+                <h4>2. How does it work?</h4>
+                <ul>
+                    <li>Teaching to machines</li>
+                    <li>Patterns</li>
+                </ul>
+            </div>
+
+            <div class="content-topic">
+                <h4>3. Approaches</h4>
+                <ul>
+                    <li>Choosing with trees</li>
+                    <li>Regression</li>
+                    <li>Clustering</li>
+                </ul>
+            </div>
+
+            <div class="content-topic">
+                <h4>4. The real deal</h4>
+                <ul>
+                    <li>Deep learning</li>
+                    <li>ML on mobile</li>
+                </ul>
+            </div>
+        </main>
+
+        <aside class="right-column">
+            <div class="sidebar-item price-box">
+                <p>Price</p>
+                <h2>$400</h2>
+            </div>
+
+            <div class="sidebar-item">
+                <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">About Instructor</p>
+                <div class="instructor-profile">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Dr. Noah Lee</strong>
+                        <p style="font-size: 0.85rem; color: #666;">Has a PhD on AI.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-item">
+                <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">Reviews</p>
+                <div style="color: #f1c40f; font-weight: bold; font-size: 1.2rem; margin: 10px 0;">4.8 ★★★★★</div>
+                <p style="font-size: 0.9rem; color: #555;">"great course and instructor, good for beginners".</p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userName = localStorage.getItem('userName');
+            
+            if (isLoggedIn && userName) {
+                document.getElementById('authLink').style.display = 'none';
+                document.getElementById('profileIcon').style.display = 'flex';
+                document.getElementById('profileInitial').innerText = userName.charAt(0).toUpperCase();
+            } else {
+                document.getElementById('authLink').style.display = 'block';
+                document.getElementById('profileIcon').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

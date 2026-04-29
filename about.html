@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Global Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='home.html'">GLOBAL LEARNING</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About</a></li>
+            <li id="authLink"><a href="sign-in.html">Login</a></li>
+        </ul>
+        <div id="profileIcon" class="profile-btn" onclick="window.location.href='Dashboard.html'" style="display: none;">
+            <span id="profileInitial">A</span>
+        </div>
+    </nav>
+
+    <div class="content" style="min-height: calc(100vh - 70px);">
+        <h1>About Global Learning</h1>
+        <p style="max-width: 600px; margin: 20px auto; color: #666;">We are dedicated to providing the best programming courses for students worldwide. Our instructors are industry experts with years of experience.</p>
+        
+        <div style="margin-top: 40px;">
+            <h2>Our Features</h2>
+            <div class="cards" style="margin-top: 20px; max-width: 800px;">
+                <div class="card">
+                    <h4>Expert Instructors</h4>
+                    <p>Learn from industry professionals</p>
+                </div>
+                <div class="card">
+                    <h4>Flexible Learning</h4>
+                    <p>Study at your own pace</p>
+                </div>
+                <div class="card">
+                    <h4>Certificates</h4>
+                    <p>Earn recognized certificates</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="get-started" onclick="window.location.href='courses.html'" style="margin-top: 30px;">Get Started</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userName = localStorage.getItem('userName');
+            
+            if (isLoggedIn && userName) {
+                document.getElementById('authLink').style.display = 'none';
+                document.getElementById('profileIcon').style.display = 'flex';
+                document.getElementById('profileInitial').innerText = userName.charAt(0).toUpperCase();
+            } else {
+                document.getElementById('authLink').style.display = 'block';
+                document.getElementById('profileIcon').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Global Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo" onclick="window.location.href='home.html'">GLOBAL LEARNING</div>
+            <nav>
+                <a href="Dashboard.html" class="active">Dashboard</a>
+                <a href="#">My Courses</a>
+                <a href="#">Certificates</a>
+                <a href="#">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </nav>
+            <div class="sidebar-footer" style="margin-top: 50px;" id="userInfo">Student Panel</div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Welcome back, <span id="userName">Student</span>!</h1>
+                <p>Focus on your progress.</p>
+            </header>
+
+            <section>
+                <h2>My Courses</h2>
+                <div class="grid" id="coursesGrid">
+                    <div class="card">
+                        <div class="card-top">
+                            <span class="icon">💻</span>
+                            <div>
+                                <h3>Web Design</h3>
+                                <p>Fundamentals</p>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span>75% completed</span>
+                            <div class="bar"><div class="fill" style="width: 75%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-top">
+                            <span class="icon">🐍</span>
+                            <div>
+                                <h3>Python</h3>
+                                <p>Beginners</p>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span>50% completed</span>
+                            <div class="bar"><div class="fill" style="width: 50%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-top">
+                            <span class="icon">📈</span>
+                            <div>
+                                <h3>Marketing</h3>
+                                <p>Analytics</p>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span>90% completed</span>
+                            <div class="bar"><div class="fill" style="width: 90%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-top">
+                            <span class="icon">🌳</span>
+                            <div>
+                                <h3>Data Structures</h3>
+                                <p>Algorithms & Logic</p>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span>40% completed</span>
+                            <div class="bar"><div class="fill" style="width: 40%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-top">
+                            <span class="icon">🤖</span>
+                            <div>
+                                <h3>Machine Learning</h3>
+                                <p>Models & Data</p>
+                            </div>
+                        </div>
+                        <div class="progress">
+                            <span>25% completed</span>
+                            <div class="bar"><div class="fill" style="width: 25%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <span class="icon" style="font-size: 2rem;">➕</span>
+                        <h3 style="margin-top: 10px;">Explore More</h3>
+                        <p>Browse new courses</p>
+                        <button style="margin-top: 15px; width: auto;" onclick="window.location.href='courses.html'">View All Courses</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Load user data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userData = JSON.parse(localStorage.getItem('userData') || 'null');
+            
+            // Check if logged in
+            if (!isLoggedIn) {
+                window.location.href = 'sign-in.html';
+                return;
+            }
+            
+            // Display user name in header
+            if (userName) {
+                document.getElementById('userName').innerText = userName;
+            }
+            
+            // Display user info in sidebar
+            if (userEmail) {
+                document.getElementById('userInfo').innerText = userName + '\n' + userEmail;
+            }
+            
+            // Load courses from userData
+            if (userData && userData.courses) {
+                const grid = document.getElementById('coursesGrid');
+                if (grid) {
+                    grid.innerHTML = '';
+                    userData.courses.forEach(course => {
+                        grid.innerHTML += `
+                            <div class="card">
+                                <div class="card-top">
+                                    <span class="icon">${course.icon}</span>
+                                    <div>
+                                        <h3>${course.name}</h3>
+                                        <p>In Progress</p>
+                                    </div>
+                                </div>
+                                <div class="progress">
+                                    <span>${course.progress}% completed</span>
+                                    <div class="bar"><div class="fill" style="width: ${course.progress}%"></div></div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    // Add Explore More card
+                    grid.innerHTML += `
+                        <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                            <span class="icon" style="font-size: 2rem;">➕</span>
+                            <h3 style="margin-top: 10px;">Explore More</h3>
+                            <p>Browse new courses</p>
+                            <button style="margin-top: 15px; width: auto;" onclick="window.location.href='courses.html'">View All Courses</button>
+                        </div>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

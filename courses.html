@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='home.html'">GLOBAL LEARNING</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About</a></li>
+            <li id="authLink"><a href="sign-in.html">Login</a></li>
+        </ul>
+        <div id="profileIcon" class="profile-btn" onclick="window.location.href='Dashboard.html'" style="display: none;">
+            <span id="profileInitial">A</span>
+        </div>
+    </nav>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul id="categoryFilters">
+                <li onclick="filterCourses('all')">All</li>
+                <li onclick="filterCourses('Web Design')">Web Design</li>
+                <li onclick="filterCourses('Coding')">Coding</li>
+                <li onclick="filterCourses('Marketing')">Marketing</li>
+                <li onclick="filterCourses('Analytics')">Analytics</li>
+            </ul>
+
+            <h3>Level</h3>
+            <label><input type="checkbox" onchange="filterCourses()"> Beginner</label>
+            <label><input type="checkbox" onchange="filterCourses()"> Intermediate</label>
+            <label><input type="checkbox" onchange="filterCourses()"> Advanced</label>
+
+            <h3>Rating</h3>
+            <div class="stars" onclick="filterCourses()">★★★★★</div>
+        </aside>
+
+        <section class="courses">
+
+            <input type="text" placeholder="Search" class="search"/>
+
+            <div class="cards" id="cardsContainer">
+
+                <div class="card" data-category="Networking">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=300&h=150&fit=crop" alt="Networking" width="250" height="130"/>
+                    <h4>Networking</h4>
+                    <p>by Dr/Alex Thompson</p>
+                    <button onclick="window.location.href='course-details.html'">view Course</button>
+                </div>
+
+                <div class="card" data-category="Marketing">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52b?w=300&h=150&fit=crop" alt="Marketing" width="250" height="130"/>
+                    <h4>Marketing</h4>
+                    <p>by Dr/Sarah Lee</p>
+                    <button onclick="window.location.href='course-details.html'">View Course</button>
+                </div>
+
+                <div class="card" data-category="Python">
+                    <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bfb35?w=300&h=150&fit=crop" alt="Python" width="250" height="130"/>
+                    <h4>Python for AI</h4>
+                    <p>by Dr/Joe Mursalli</p>
+                    <button onclick="window.location.href='course-details.html'">View Course</button>
+                </div>
+
+                <div class="card" data-category="Web Design">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=150&fit=crop" alt="Web Design" width="250" height="130"/>
+                    <h4>Web Design</h4>
+                    <p>by Dr/Dora Alex</p>
+                    <button onclick="window.location.href='course-details.html'">View Course</button>
+                </div>
+
+                <div class="card" data-category="Data Structure">
+                    <img src="https://images.unsplash.com/photo-1516116216624-53e194fed591?w=300&h=150&fit=crop" alt="Data Structure" width="250" height="130"/>
+                    <h4>Data Structure</h4>
+                    <p>by Dr/Mark Gerges</p>
+                    <button onclick="window.location.href='course-details.html'">View Course</button>
+                </div>
+
+                <div class="card" data-category="Machine Learning">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=150&fit=crop" alt="Machine Learning" width="250" height="130"/>
+                    <h4>Machine Learning</h4>
+                    <p>by Dr/Noah Lee</p>
+                    <button onclick="window.location.href='course-details.html'">View Course</button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        const courses = [
+            { name: 'Networking', category: 'Coding', author: 'Dr/Alex Thompson', img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=300&h=150&fit=crop' },
+            { name: 'Marketing', category: 'Marketing', author: 'Dr/Sarah Lee', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52b?w=300&h=150&fit=crop' },
+            { name: 'Python for AI', category: 'Coding', author: 'Dr/Joe Mursalli', img: 'https://images.unsplash.com/photo-1526379095098-ef010cbdcc31?w=300&h=150&fit=crop' },
+            { name: 'Web Design', category: 'Web Design', author: 'Dr/Dora Alex', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=150&fit=crop' },
+            { name: 'Data Structure', category: 'Coding', author: 'Dr/Mark Gerges', img: 'https://images.unsplash.com/photo-1516116216624-53e194fed591?w=300&h=150&fit=crop' },
+            { name: 'Machine Learning', category: 'Coding', author: 'Dr/Noah Lee', img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=150&fit=crop' }
+        ];
+
+        function renderCourses(filter = 'all') {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            
+            courses.forEach(course => {
+                if (filter === 'all' || course.category === filter) {
+                    container.innerHTML += '<div class="card"><img src="' + course.img + '" alt="' + course.name + '" width="250" height="130"/><h4>' + course.name + '</h4><p>by ' + course.author + '</p><button onclick="window.location.href=\'course-details.html\'">View Course</button></div>';
+                }
+            });
+        }
+
+        function filterCourses(category) {
+            renderCourses(category);
+        }
+
+        renderCourses();
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userName = localStorage.getItem('userName');
+            
+            if (isLoggedIn && userName) {
+                document.getElementById('authLink').style.display = 'none';
+                document.getElementById('profileIcon').style.display = 'flex';
+                document.getElementById('profileInitial').innerText = userName.charAt(0).toUpperCase();
+            } else {
+                document.getElementById('authLink').style.display = 'block';
+                document.getElementById('profileIcon').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
